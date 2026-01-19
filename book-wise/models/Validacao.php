@@ -79,7 +79,7 @@ class Validacao
         $database = new Database(config("database"));
 
 
-        $resultado = $database->query(query: "select * from $tabela where $campo = :valor", params: compact($valor))->fetch();
+        $resultado = $database->query(query: "select * from $tabela where $campo = :valor", params: compact("valor"))->fetch();
 
         if ($resultado) {
             $this->validacoes[] = "O $campo já está sendo usado";
